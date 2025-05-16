@@ -1,0 +1,31 @@
+<html>
+
+<head>
+  <title>Switching Between Front and Back Cameras</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <section>
+        <canvas id="canvas"></canvas>
+        <img id="flip" src="./src/assets/camera-flip.png" />
+      </section>
+      <section>
+        <img src="./src/assets/record-btn.png" id="recordBtn" alt="Record Button">
+      <img src="./src/assets/stop-btn.png" id="stopBtn" alt="Stop Button">
+        
+      </section>
+      <section id="video-container" style="display: none">
+        <video loop controls autoplay id="video"></video>
+        <div>
+          <button id="download">Download Video</button>
+        </div>
+        <button id="downloadVideoBtn">Download Video</button>
+      </section>
+      
+    
+    
+      <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
