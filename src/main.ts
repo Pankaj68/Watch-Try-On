@@ -42,9 +42,14 @@ async function init() {
 
   
   const mediaStream = await navigator.mediaDevices.getUserMedia({
-    video: true,
-    
-  });
+  video: {
+    facingMode: 'environment', //  back camera
+    width: { ideal: 1920 },
+    height: { ideal: 1080 },
+  },
+});
+
+
   const source = createMediaStreamSource(mediaStream);
 
   await session.setSource(source);
