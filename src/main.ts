@@ -30,13 +30,13 @@ let mediaStream: MediaStream;
 
 async function init() {
   const cameraKit = await bootstrapCameraKit({
-    apiToken: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IkNhbnZhc1MyU0hNQUNQcm9kIiwidHlwIjoiSldUIn0.eyJhdWQiOiJjYW52YXMtY2FudmFzYXBpIiwiaXNzIjoiY2FudmFzLXMyc3Rva2VuIiwibmJmIjoxNzMzMzc1OTY3LCJzdWIiOiIyM2U5NWFlZS0yNTRlLTRhYmYtYTk2MS1lNzBhOTNhZjRiM2N-U1RBR0lOR35jZTc4MmNjNC0zOGEwLTQ3YmUtOTU5NC00MjE4YWJlYjZkMzYifQ.5GMvAjVQ8v2dmDhps1OWei4rxn0Ba0jCnEhth9M7RiA',
+    apiToken: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IkNhbnZhc1MyU0hNQUNQcm9kIiwidHlwIjoiSldUIn0.eyJhdWQiOiJjYW52YXMtY2FudmFzYXBpIiwiaXNzIjoiY2FudmFzLXMyc3Rva2VuIiwibmJmIjoxNzc2OTY4NDg2LCJzdWIiOiIwNTQ5N2RjNi1lOTk2LTQ0MDktOTk1Ny0yZGIxNGI0YzBjNWJ-U1RBR0lOR35lOGZhODY4Zi01OWI2LTQ1YzktODcyNS1iNTdjZjA3MmE3MWMifQ.cejPJH1SYbqf83Mo4cLnul-Cn1bIV7pfkrDbFrnOyx4',
   });
 
   const session = await cameraKit.createSession({ liveRenderTarget });
   const lens = await cameraKit.lensRepository.loadLens(
-    '82649f82-8ed4-47eb-8b2f-bf7e7e8aaf45',
-    'ba31da6f-8bda-4b19-9ea7-ca7ff23e9931'
+    '111d45e7-8ed4-41c3-9ba3-942c5bfdecba',
+    '592d19b3-8bd6-4f0b-be49-1afa00b5a0d4'
   );
 
 
