@@ -26,6 +26,7 @@ body {
     right: 4rem;
     top: 4rem;  
     width: 8rem;
+    visibility: hidden;
 }
 
 #recordBtn,
