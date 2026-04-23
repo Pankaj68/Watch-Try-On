@@ -67,7 +67,7 @@ function bindFlipCamera(session: CameraKitSession) {
   flipCamera.style.cursor = 'pointer';
 
   flipCamera.addEventListener('click', () => {
-    //updateCamera(session);
+    updateCamera(session);
   });
 
   //updateCamera(session);
