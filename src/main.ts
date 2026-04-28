@@ -1,24 +1,37 @@
 import {
-  bootstrapCameraKit,
-  CameraKitSession,
-  createMediaStreamSource,
-  Transform2D,
+  bootstrapCameraKit, //initializes Snap Camera Kit SDK
+  CameraKitSession, //type for camera session (controls camera + lens)
+  createMediaStreamSource, // converts webcam stream into CameraKit input
+  Transform2D, // used for transformations (like mirroring front camera)
 } from '@snap/camera-kit';
 
+
+// Canvas where camera + lens output is rendered
 const liveRenderTarget = document.getElementById('canvas') as HTMLCanvasElement;
+
+//Button to switch camera
 const flipCamera = document.getElementById('flip') as HTMLButtonElement;
 
+// Container to show recorded video
 const videoContainer = document.getElementById(
   'video-container'
 ) as HTMLElement;
+
+// Video element to play recorded output
 const videoTarget = document.getElementById('video') as HTMLVideoElement;
+
+
 const startRecordingButton = document.getElementById(
   'recordBtn'
 ) as HTMLButtonElement;
+
 const stopRecordingButton = document.getElementById(
   'stopBtn'
 ) as HTMLButtonElement;
+
 const downloadButton = document.getElementById('downloadVideoBtn') as HTMLButtonElement;
+
+// Used for recording/saving video
 
 let mediaRecorder: MediaRecorder;
 let downloadUrl: string;
@@ -29,18 +42,23 @@ let isBackFacing = true;
 let mediaStream: MediaStream;
 
 async function init() {
+
+  //Authenticates Snap Camera Kit
   const cameraKit = await bootstrapCameraKit({
-    apiToken: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IkNhbnZhc1MyU0hNQUNQcm9kIiwidHlwIjoiSldUIn0.eyJhdWQiOiJjYW52YXMtY2FudmFzYXBpIiwiaXNzIjoiY2FudmFzLXMyc3Rva2VuIiwibmJmIjoxNzc2OTY4NDg2LCJzdWIiOiIwNTQ5N2RjNi1lOTk2LTQ0MDktOTk1Ny0yZGIxNGI0YzBjNWJ-U1RBR0lOR35lOGZhODY4Zi01OWI2LTQ1YzktODcyNS1iNTdjZjA3MmE3MWMifQ.cejPJH1SYbqf83Mo4cLnul-Cn1bIV7pfkrDbFrnOyx4',
+    apiToken: 'eyJhbGciOiJIUzI1NiIsImtpZCI6IkNhbnZhc1MyU0hNQUNQcm9kIiwidHlwIjoiSldUIn0.eyJhdWQiOiJjYW52YXMtY2FudmFzYXBpIiwiaXNzIjoiY2FudmFzLXMyc3Rva2VuIiwibmJmIjoxNzc2OTY4NDg2LCJzdWIiOiIwNTQ5N2RjNi1lOTk2LTQ0MDktOTk1Ny0yZGIxNGI0YzBjNWJ-UFJPRFVDVElPTn4wOTUxNjlmNi0zZmNmLTQxZDctYjAzYS1lZjA2ZjE1N2JjOGQifQ.HY2cNUWvIwoT2T4_g6N79yKhXC1r2svJImhtaJwGWdQ',
   });
 
+  // Connects CameraKit to your <canvas> element and creates a session
   const session = await cameraKit.createSession({ liveRenderTarget });
+  
+  //Loads AR lens from Snap
   const lens = await cameraKit.lensRepository.loadLens(
     '111d45e7-8ed4-41c3-9ba3-942c5bfdecba',
     '592d19b3-8bd6-4f0b-be49-1afa00b5a0d4'
   );
 
 
-  
+  // Opens back camera
   const mediaStream = await navigator.mediaDevices.getUserMedia({
   video: {
     facingMode: 'environment', //  back camera
@@ -49,7 +67,7 @@ async function init() {
   },
 });
 
-
+  // Converts webcam stream → CameraKit input
   const source = createMediaStreamSource(mediaStream);
 
   await session.setSource(source);
@@ -80,11 +98,13 @@ async function updateCamera(session: CameraKitSession) {
     ? 'Switch to Front Camera'
     : 'Switch to Back Camera';
 
+    // Stop existing webcam stream before opening new one
   if (mediaStream) {
     session.pause();
     mediaStream.getVideoTracks()[0].stop();
   }
 
+ //  Switches between: back camera (facingMode: 'environment') and front camera (facingMode: 'user')
   mediaStream = await navigator.mediaDevices.getUserMedia({
     video: {
       facingMode: isBackFacing ? 'environment' : 'user',
@@ -122,6 +142,7 @@ function bindRecorder() {
     downloadButton.disabled = true;
     videoContainer.style.display = 'none';
 
+    // Records canvas at 30 FPS
     const mediaStream = liveRenderTarget.captureStream(30);
 
     mediaRecorder = new MediaRecorder(mediaStream);
